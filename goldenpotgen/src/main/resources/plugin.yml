@@ -1,13 +1,14 @@
-name: GoldenPotGen
-version: 0.2.1-preview
-main: br.com.ethercraft.goldenpot.GoldenPotGen
+name: GoldenPot
+version: 0.3.0-core-preview
+main: br.com.ethercraft.goldenpot.RebirthPlugin
 api-version: '1.21.11'
 author: EtherCraft
-softdepend: [Geyser-Spigot, floodgate, CraftEngine, Oraxen, Nexo]
+softdepend: [CraftEngine, BetterModel, Geyser-Spigot, floodgate, SkinsRestorer, Skript, Multiverse-Inventories, Accessory, Vault]
 commands:
-  gpg:
-    description: GoldenPotGen unified content engine
-    permission: goldenpotgen.admin
+  gp:
+    description: GoldenPot command center
+    permission: goldenpot.admin
+    usage: /gp status | /gp adapters
 permissions:
-  goldenpotgen.admin:
+  goldenpot.admin:
     default: op
