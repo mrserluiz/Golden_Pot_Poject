@@ -1,3 +1,20 @@
+# 🌈 GoldenPot — Rebirth
+
+**Universal Resource Manager & Compatibility Bridge**
+
+*All colors. All resources. One GoldenPot.*
+
+GoldenPot unifica recursos de plugins Minecraft Java e Bedrock, complementa funcionalidades ausentes e evita duplicação de sistemas. O objetivo é distribuir um único GoldenPot.jar com adaptadores opcionais, mantendo os packs Java e Bedrock separados.
+
+**Estado:** 0.3.0 Rebirth em planejamento; última preview existente do plugin: 0.2.1-preview. Nenhuma funcionalidade nova é anunciada como implementada.
+
+- [Arquitetura](ARCHITECTURE.md)
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Investigação técnica](docs/REBIRTH_RESEARCH.md)
+
+## Histórico e ferramentas existentes
+
 # GoldenPotGen e Golden Pot
 
 Repositório oficial do projeto EtherCraft. O **GoldenPotGen 0.2.1-preview** é o novo plugin Paper: um único JAR, dois packs separados (Java e Bedrock) e ponte com Geyser.
