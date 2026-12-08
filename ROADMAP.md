@@ -18,3 +18,11 @@
 - [ ] Medir desempenho mobile e evitar regressões nos packs existentes.
 
 Versões futuras são metas, não releases publicadas.
+
+## Ordem de execução revisada
+1. Recuperar legado e criar cache de PNG por UUID (iniciado, isolado).
+2. Captura de skin efetiva no login, incluindo Floodgate/SkinsRestorer; I/O assíncrono e deduplicação de tarefas.
+3. Compilador de textura CraftEngine a partir do template Zio, preservando dados geométricos e alpha; validar duas skins.
+4. Publicação transacional de packs e controle de disponibilidade por observador; fallback padrão.
+5. Adaptador Bedrock: oferta no login, versão de manifesto e teste de registro de equipamento; investigar geometria nativa em paralelo.
+6. Equipamento virtual, prioridade corpo/roupa/armadura, testes de inventário e desempenho.

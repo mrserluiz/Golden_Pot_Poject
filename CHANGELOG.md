@@ -11,3 +11,7 @@
 
 - GoldenPotGen 0.2.1-preview: consultar [documentação existente](goldenpotgen/README.md).
 - Golden Pot Python v0.3: mesclagem semântica Geyser, validação e reconstrução de pack.zip.
+
+## Rebirth — início de implementação
+- Escopo revisado para persistência por UUID, hash de pixels, fallback e sincronização por plataforma.
+- Cache PNG isolado adicionado ao código Java; integração e testes de compilação pendentes.

@@ -14,3 +14,6 @@
 
 ## Limites
 Arquitetura proposta, não implementação validada. Sem alterações no servidor. Respeitar licenças antes de reutilizar código.
+
+## Auditoria inicial do legado
+GoldenPotGen.java usa onLoad para gerar packs e instalar mappings, onEnable para eventos, e setResourcePack com SHA-1 no login. BedrockBridge.java registra pack e conteúdo em eventos de lifecycle Geyser; não há atualização de registros durante sessão demonstrada. Resources.java já tem ZIP determinístico, limites de leitura, detecção de conflitos e escrita temporária/atômica. Manifesto Bedrock está fixo em [0,2,1], precisa de política de revisão por conteúdo. Preservar o legado e não executar seu instalador de mappings em produção durante a POC. O novo cache é independente, ainda não ligado a eventos ou adaptadores.
