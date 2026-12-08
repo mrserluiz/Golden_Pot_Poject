@@ -21,3 +21,19 @@ Para cada provedor registrar versão, dependência, licença, classes e assinatu
 ## SkinsRestorer 15.12.6 — JAR auditado (2026-12-08)
 Assinaturas públicas verificadas com javap no JAR fornecido. SkinsRestorerProvider.get(), SkinsRestorer.getPlayerStorage(), PlayerStorage.getSkinOfPlayer(UUID), getSkinForPlayer(UUID,String) retornam Optional<SkinProperty> (a última pode lançar DataRequestException). PropertyUtils.getSkinTextureUrl(SkinProperty), getSkinTextureHash(SkinProperty), getSkinVariant(SkinProperty). SkinApplyEvent.getPlayer(Class<P>), getProperty(), isCancelled(); EventBus.subscribe(Object,Class<E>,Consumer<E>). Softdepend floodgate confirmado em plugin.yml.
 Priorizar SkinsRestorer para resolver skin Java; Geyser para pixels Bedrock quando disponíveis. BetterModel permanece provedor de modelos/animações, não dependência obrigatória de captura. Não alterar propriedades do evento. Confirmar momento da aplicação efetiva e thread; capturar dados necessários e realizar download/decodificação/hash fora da thread principal, com limites, HTTPS e validação de origem. Hash da URL não substitui hash dos pixels. Preservar última PNG válida por UUID; fallback quando indisponível. Não armazenar assinaturas ou propriedades completas sem necessidade. Testar skins customizadas, slim, offline, Bedrock e Persona. Nenhum teste em execução realizado.
+
+## Consolidação das auditorias relatadas na sessão
+Registro de continuidade das inspeções anteriores; assinaturas completas e comportamento em execução ainda precisam ser revalidados antes de implementar adaptadores.
+
+| Artefato fornecido | Descobertas relatadas |
+|---|---|
+| bettermodel-3.8.0-SNAPSHOT-553-paper.jar | SkinManager.complete/fallback/removeCache; SkinData.chest/head retornam representação visual, não PNG; BetterModel.model/limb/registry/eventBus; integração opcional SkinsRestorer |
+| Geyser-Spigot.jar (2.12.1-SNAPSHOT) | SessionSkinApplyEvent: originalSkin, uuid, slim, bedrock, skin, geometry; connectionByUuid; eventos de packs por conexão |
+| floodgate-spigot.jar (2.2.5-SNAPSHOT b141) | isFloodgatePlayer(UUID), getPlayer(UUID), getCorrectUniqueId, getJavaUniqueId, getXuid, isLinked, getDeviceOs, getInputMode, sendForm; SkinApplyEvent |
+| craft-engine-geyser-extension-26.11.jar | GeyserNativeModels, GeyserModelDisplayManager, GeyserTextDisplayManager, GeyserItemRuntime, GeyserItemTints, GeyserItemRegistrationAdapter, GeyserElytraEquipment, GeyserGuiMenus, InventoryRefresh, GeyserBlockManager; classes internas não constituem API estável |
+| Skript-2.17.1.jar | registerAddon(Class,String), syntaxRegistry(), loadModules(AddonModule...); futura integração por expressões, condições, efeitos e eventos |
+| GeyserModelEngine-1.0.9.jar.OFF | BetterModelListener, BetterModelHandler, BetterModelEntityData, BetterModelPropertyHandler, BetterModelTaskHandler; dependências relatadas GeyserUtils e PacketEvents |
+| GeyserModelEngineExtension-1.0.9.jar.OFF | referência histórica, API Geyser 2.7.0 relatada; manter desativada |
+| SkinsRestorer.jar | ver auditoria acima |
+
+Priorizar extensão oficial CraftEngine 26.11 (API Geyser 2.12.1 relatada). Não presumir suporte a armadura 3D feminina, recarga de PNG ou correção de balões, GUI e NPCs apenas pela existência das classes. Não reativar extensões OFF. Não depender de prefixo de nome Floodgate.
