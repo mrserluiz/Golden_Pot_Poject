@@ -1,10 +1,10 @@
 # 🌈 GoldenPot — Rebirth
 
-**Universal Resource Manager & Compatibility Bridge**
+**Universal Resource Orchestrator & Compatibility Bridge**
 
 *All colors. All resources. One GoldenPot.*
 
-GoldenPot unifica recursos de plugins Minecraft Java e Bedrock, complementa funcionalidades ausentes e evita duplicação de sistemas. O objetivo é distribuir um único GoldenPot.jar com adaptadores opcionais, mantendo os packs Java e Bedrock separados.
+GoldenPot coordena o uso de recursos de plugins Minecraft Java e Bedrock, delegando seu gerenciamento visual e renderização aos provedores especializados. O objetivo é distribuir um único GoldenPot.jar com adaptadores opcionais, mantendo os packs Java e Bedrock separados.
 
 **Estado:** 0.3.0 Rebirth em planejamento; última preview existente do plugin: 0.2.1-preview. Nenhuma funcionalidade nova é anunciada como implementada.
 
@@ -206,3 +206,6 @@ to every tagged release.
 The original files will remain untouched by default in every future version.
 
 Atualização 0.2.1: [integração dos mappings Geyser e recursos ausentes](goldenpotgen/docs/MAPPINGS.md) · [kit completo](goldenpotgen/dist/GoldenPotGen-0.2.1-preview-kit.zip?raw=true).
+
+## Limite de responsabilidade — decisão de projeto
+GoldenPot é um orquestrador e ponte de interoperabilidade, não um gerenciador proprietário de modelos nem motor de renderização. Decide o que, onde, quando, para quem e por que utilizar recursos; delega registro, compilação, gerenciamento visual e renderização ao plugin especializado (CraftEngine para equipamentos/modelos, BetterModel para modelos animados, Geyser para tradução Bedrock). Pode preparar dados de entrada, cache de skins por UUID e PNGs derivados necessários à integração, mas não substituir o pipeline do provedor. Publicação de packs deve utilizar o provedor responsável sempre que possível. Recursos faltantes são adaptados somente quando não houver funcionalidade equivalente. Para morfologia feminina, GoldenPot seleciona o modelo/estado e fornece dados da skin; CraftEngine valida e gerencia o recurso visual. Investigar APIs antes de implementar qualquer pipeline paralelo. O gerador legado permanece preservado, não é a arquitetura padrão de Rebirth.
