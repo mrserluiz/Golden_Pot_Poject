@@ -1,4 +1,7 @@
 # GoldenPotGen API — Maestro
+
+> **AVISO DE SEGURANÇA — SOMENTE PARA ESTUDO (BK):** O JAR legado `GoldenPotGen-0.2.0-preview.jar` deve ser mantido exclusivamente como referência histórica para análise estática. **Não instalar, executar, distribuir como versão utilizável, nem incorporar ao Maestro**, devido aos riscos de segurança identificados. A futura API complementar deverá ser reconstruída a partir de código legítimo auditado, sem reutilizar o binário legado. A restrição aplica-se ao JAR antigo, não ao conceito da nova API.
+
 Status: contrato proposto, não implementado. Decisão de 13/12/2026.
 ## Responsabilidade
 Módulo interno do único GoldenPot.jar. CraftEngine e outros provedores especializados têm prioridade. GoldenPotGen complementa entregas não suportadas, sem duplicar registros ou substituir provedores indiscriminadamente.
