@@ -87,3 +87,28 @@ Arquivos recebidos: `CrazyEnchantments(1).pdn` (~59 KiB) e `SuperEnchants(1).pdn
 - Mudanças documentadas e reversíveis, mesmo jogador em Java e Bedrock, sem regressão em CraftEngine/BetterModel/Theosis/itens legados.
 
 **Último estado seguro:** decisões e relatório documentados; a implementação do Maestro para CE/SE e VeinMiner **continua pendente**. Não confundir aprovação de design com patch instalado.
+
+## 7. Sistema universal de GUI — prioridade de arquitetura (adendo)
+O usuário solicitou explicitamente preservar esta proposta como parte importante do Maestro. A bigorna alternativa é o primeiro caso de uso, não o limite do sistema. **Proposta de arquitetura, não implementação validada.** Nome de trabalho: GuiBridge (provisório), módulo interno do GoldenPot, sem novo JAR obrigatório.
+
+### 7.1 Objetivo
+Oferecer interfaces equivalentes para Java e Bedrock, com apresentação adaptada à plataforma e regras de negócio compartilhadas no servidor. Coordenar menus de plugins existentes mediante adaptadores suportados; não substituir indiscriminadamente suas GUIs nem seus motores. Priorizar experiência nativa, toque mobile e baixo custo de processamento. Possíveis usos futuros: inventário expandido, acessórios, lojas, menus de NPCs e outros sistemas já previstos no projeto; cada integração exige validação própria.
+
+### 7.2 Primeiro caso: AtherAnvil
+- Aparência próxima da bigorna vanilla, com campo de texto editável para renomear, slots reais de equipamento e material/livro, preview de resultado, custo XP e indicação de combinação inválida.
+- Suportar reparo, renomeação, combinação e encantamentos vanilla/CE/SE, gemas Theosis conforme APIs e regras reais; preservar texturas, lore, componentes, atributos, níveis, durabilidade e proteções.
+- Resultado apenas após confirmação transacional pelo servidor: revalidar entradas, permissões, compatibilidade, XP, quantidade de material e estado da sessão; cobrar uma única vez, consumir materiais corretamente, aplicar desgaste da bigorna conforme regras vanilla ou política explicitamente definida.
+- Fechar, cancelar, desconectar, morrer, trocar mundo, inventário cheio ou falha de plugin não pode perder nem duplicar itens. Retornar entradas não consumidas de forma segura; tratar clique rápido, shift-click, arraste, troca de mão, hotbar, cursor e reconexão. Preview não é item coletável por si só.
+- Java mantém bigorna nativa sempre que funcional; Bedrock pode usar ponte nativa corrigida ou GUI alternativa por plataforma, sem alterar permanentemente itens apenas para exibição. Alternativa é contingência da bigorna, mas infraestrutura GUI universal é uma frente importante de projeto.
+
+### 7.3 Arquitetura proposta
+Camadas internas: definição de tela/slots/ações; sessão por jogador com lifecycle e revisão de estado; adaptadores de apresentação Java e Bedrock; adaptadores de provedores (AtherAnvil, lojas etc.); serviço de transações autoritativo e diagnóstico. Detectar plataforma via Floodgate/Geyser quando disponíveis. Isolar falhas, permitir desativar cada adaptador e retornar ao comportamento original. Evitar polling contínuo, entidades visuais desnecessárias e reenvios indiscriminados. Operações de inventário na thread apropriada do servidor e pacotes no event loop correspondente.
+
+### 7.4 Investigação de viabilidade
+- Geyser: investigar tradutores de inventário, Container/InventorySlotPacket, ItemStackRequest/Response, FilterTextPacket e fluxo de renomeação; verificar contratos na versão instalada antes de interceptar.
+- Bedrock resource pack: investigar ui/anvil_screen.json, ui/anvil_screen_pocket.json, common.json e _ui_defs.json, bindings de campo de texto, entradas, saída, custo e X vermelho. JSON UI define apresentação; sozinho não cria slots funcionais, transações ou envio de texto ao servidor.
+- BedrockGUI/Cumulus: avaliar formulários e entrada textual; não presumir que ofereçam slots reais ou equivalência com bigorna. GeyserExtrasFork: investigar suporte a workstations e transações. BetterBedrockMenus: não incorporar sem auditoria de segurança. Nenhuma dessas opções foi validada como solução completa.
+- Comparar correção da janela nativa, interface de inventário customizada com canal de renomeação e formulário como fallback limitado. Escolher por evidência, não pela aparência; não simular entrega de resultado ignorando validação do servidor.
+
+### 7.5 Aceitação e próximos passos
+Prototipar em ambiente de teste, survival Java e Bedrock mobile/desktop: entrada/retirada de itens, digitação de nome, preview, coleta, XP insuficiente, incompatíveis, reparo, desgaste, inventário cheio, cliques simultâneos, fechamento/reconexão e falha de provedor. Testar itens vanilla e customizados e ausência de regressão nos demais menus. Registrar versões, pacotes, resultados e rollback. Só expandir para outras GUIs após validar o contrato transacional da primeira. Não anunciar suporte universal pronto.
